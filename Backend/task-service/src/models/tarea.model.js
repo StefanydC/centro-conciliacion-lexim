@@ -17,8 +17,8 @@ const tareaSchema = new mongoose.Schema(
     estado: {
       type: String,
       enum: {
-        values: ["pendiente", "en_proceso", "revision", "completado", "cancelado"],
-        message: "Estado inválido. Use: pendiente, en_proceso, revision, completada, cancelado"
+        values: ["pendiente", "en_progreso", "completada"],
+        message: "Estado inválido. Use: pendiente, en_progreso, completada"
       },
       default: "pendiente"
     },
@@ -59,29 +59,14 @@ const tareaSchema = new mongoose.Schema(
       documento_id: { type: String },
       nombre: { type: String },
       mimeType: { type: String },
-      fecha: { type: Date, default: Date.now },
-      ronda: { type: Number, default: 1 }
+      fecha: { type: Date, default: Date.now }
     }],
     documento_judicante: [{
       documento_id: { type: String },
       nombre: { type: String },
       mimeType: { type: String },
-      fecha: { type: Date, default: Date.now },
-      ronda: { type: Number, default: 1 }
-      
-    }],
-    // ═══════════════════════════════════════════════════════════════════════
-    // HISTORIAL DE OBSERVACIONES DE RECHAZO
-    // ═══════════════════════════════════════════════════════════════════════
-    motivo_rechazo: { type: String },
-    observaciones_judicante: { type: String },
-    observaciones_rechazo: [
-    {
-      motivo: { type: String, required: true },
-      fecha: { type: Date, default: Date.now },
-      creadoPor: { type: String }
-    }
-  ]
+      fecha: { type: Date, default: Date.now }
+    }]
   },
   {
     timestamps: true,

@@ -111,12 +111,8 @@ const actualizar = async (req, res, next) => {
     // ═══════════════════════════════════════════════════════════════════════
     if (req.body.documento_id && req.body.tipo) {
       const { documento_id, tipo, nombre, mimeType } = req.body;
-
-      // Calculamos la ronda actual basándonos en el historial de observaciones de rechazo o documentos existentes
-        const numRechazos = Array.isArray(tarea.observaciones_rechazo) ? tarea.observaciones_rechazo.length : 0;
-        const numeroRonda = numRechazos + 1;
       
-      const nuevoDocumento = { documento_id, nombre, mimeType, fecha: new Date(), ronda: numeroRonda };
+      const nuevoDocumento = { documento_id, nombre, mimeType, fecha: new Date() };
       
       // Mapeamos si va para la lista del admin o del judicante
       const campoUpdate = tipo === 'admin' ? 'documento_admin' : 'documento_judicante';
@@ -135,7 +131,7 @@ const actualizar = async (req, res, next) => {
     }
 
     // ═══════════════════════════════════════════════════════════════════════
-    // LÓGICA ORIGINAL: ACTUALIZACIÓN NORMAL DE TEXTOS DE LA TAREA Y RECHAZO
+    // LÓGICA ORIGINAL: ACTUALIZACIÓN NORMAL DE TEXTOS DE LA TAREA
     // ═══════════════════════════════════════════════════════════════════════
     
     const camposPermitidos = ["titulo", "descripcion", "estado", "prioridad", "asignadoA", "fechaVencimiento"];
@@ -143,36 +139,13 @@ const actualizar = async (req, res, next) => {
     for (const campo of camposPermitidos) {
       if (req.body[campo] !== undefined) actualizacion[campo] = req.body[campo];
     }
-    // Objeto de operaciones para Mongoose
-    const updateOps = { $set: actualizacion };
-    // Si se envía un motivo de rechazo, lo acumulamos en motivo_rechazo y en el arreglo observaciones_rechazo
-    if (req.body.motivo_rechazo && req.body.motivo_rechazo.trim() !== "") {
-      const nuevoMotivo = req.body.motivo_rechazo.trim();
-      const fechaFormateada = new Date().toLocaleString("es-CO");
-      const prefijoActor = (req.user?.tipo_usuario === "administrador" || req.user?.rol === "admin") ? "(Admin)" : "(Judicante)";
-      
-      const entradaHistorial = `[${fechaFormateada}] ${prefijoActor}: ${nuevoMotivo}`;
 
-      // Concatenamos con el texto existente para que las observaciones previas queden fijas
-      const motivoAcumulado = tarea.motivo_rechazo 
-        ? `${tarea.motivo_rechazo}\n\n${entradaHistorial}`
-        : entradaHistorial;
-
-      updateOps.$set.motivo_rechazo = motivoAcumulado;
-
-      updateOps.$push = {
-        observaciones_rechazo: {
-          motivo: nuevoMotivo,
-          fecha: new Date(),
-          creadoPor: req.user?.sub || "Usuario"
-        }
-      };
-    }
     const actualizada = await Tarea.findByIdAndUpdate(
       req.params.id,
-      updateOps, // <--- Pasar el objeto completo con $set y $push
+      { $set: actualizacion },
       { new: true, runValidators: true }
     );
+
     return res.status(200).json({
       mensaje: "Tarea actualizada correctamente",
       data: actualizada

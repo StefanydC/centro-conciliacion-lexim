@@ -305,7 +305,6 @@
 </div>
 
 <!-- ═══ MODAL OBSERVACIONES ═══ -->
-<!-- ═══ MODAL OBSERVACIONES ═══ -->
 <div class="overlay" id="obsOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -313,11 +312,9 @@
       <button class="modal-close" id="obsClose"><i class="fas fa-xmark"></i></button>
     </div>
     <div class="modal-body">
-      <div id="historialPrevioContainer" style="max-height: 150px; overflow-y: auto; margin-bottom: 12px;"></div>
-
       <div class="form-group">
-        <label>Tu respuesta o detalle de la corrección</label>
-        <textarea id="obsInput" placeholder="Escribe aquí lo que corregiste o adjuntaste..." style="min-height:90px"></textarea>
+        <label>Observaciones</label>
+        <textarea id="obsInput" placeholder="Describe el avance, hallazgos o evidencia..." style="min-height:120px"></textarea>
       </div>
     </div>
     <div class="modal-foot">
@@ -328,7 +325,6 @@
 </div>
 
 <!-- ═══ MODAL RECHAZAR ═══ -->
-<!-- ═══ MODAL RECHAZAR ═══ -->
 <div class="overlay" id="rechazarOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -336,9 +332,6 @@
       <button class="modal-close" id="rechazarClose"><i class="fas fa-xmark"></i></button>
     </div>
     <div class="modal-body">
-      <!-- 1. CONTENEDOR PARA VER EL HISTORIAL PREVIO -->
-      <div id="historialPrevioRechazar" style="max-height: 150px; overflow-y: auto; margin-bottom: 12px;"></div>
-
       <p style="font-size:.84rem;color:var(--color-secondary);margin-bottom:2px">
         Indica al judicante qué debe corregir o mejorar:
       </p>
@@ -829,38 +822,14 @@ function verDetalle(id) {
   const crea = t.creado_por || {};
   const obsAdmin = getObsAdmin(t);
   const obsJudic = getObsJudicante(t);
-  
+
   // Bloque motivo rechazo
-    // Función para parsear el historial concatenado y darle formato visual
-    function formatearHistorialObservaciones(textoHistorial) {
-    if (!textoHistorial) return '<p style="font-size:.8rem;color:var(--color-secondary);font-style:italic">Sin observaciones previas.</p>';
+  const motivoHtml = t.motivo_rechazo ? `
+    <div style="background:#fdf2f2;border:1px solid #f5b7b1;border-radius:10px;padding:12px 14px">
+      <div class="detail-label" style="color:#c0392b"><i class="fas fa-exclamation-circle"></i> Motivo del rechazo</div>
+      <div style="font-size:.85rem;color:#c0392b;margin-top:4px">${t.motivo_rechazo}</div>
+    </div>` : '';
 
-    const entradas = textoHistorial.split('\n\n');
-
-    const tarjetasHtml = entradas.map(entrada => {
-      const esAdmin = entrada.includes('(Admin)') || entrada.includes('(Tutor)');
-      
-      const bgColor = esAdmin ? '#fef2f2' : '#f0f9ff';
-      const borderColor = esAdmin ? '#f5b7b1' : '#bae6fd';
-      const textColor = esAdmin ? '#991b1b' : '#075985';
-      const icono = esAdmin ? 'fa-exclamation-circle' : 'fa-user-edit';
-
-      const textoFormateado = escapeHtml(entrada).replace(/\n/g, '<br>');
-
-      return `
-        <div style="background: ${bgColor}; border: 1px solid ${borderColor}; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 0.85rem; color: ${textColor};">
-          <div style="font-weight: 600; font-size: 0.8rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-            <i class="fas ${icono}"></i> ${esAdmin ? 'Observación de Revisión (Admin)' : 'Respuesta / Entrega (Judicante)'}
-          </div>
-          <div style="line-height: 1.4; white-space: pre-wrap;">${textoFormateado}</div>
-        </div>
-      `;
-    }).join('');
-
-    return tarjetasHtml;
-  }
-  // Invocación dentro de verDetalle(id):
-  const motivoHtml = formatearHistorialObservaciones(t.motivo_rechazo || t.observaciones);
   // 1. Bloque documentos admin (Recorre el arreglo con scroll)
   // 2. Bloque documentos admin (agrupados por ronda, sin mezclar envíos)
   //    Ronda 1 = envío inicial. Ronda 2+ = reenvío tras un rechazo.
@@ -1101,7 +1070,7 @@ async function cambiarEstado(id, nuevoEstado, motivo) {
     if (idx !== -1) { allTasks[idx] = data.data; tareaActiva = data.data; }
     actualizarStats();
     renderTareas();
-    if (document.getElementById('detailOverlay').classList.contains('active')) verDetalle(  id);
+    if (document.getElementById('detailOverlay').classList.contains('active')) verDetalle(id);
   } catch { alert('Error de conexión al actualizar el estado'); }
 }
 
@@ -1129,21 +1098,13 @@ async function eliminarTarea(id) {
 let rechazarTareaId = null;
 
 function abrirRechazar(id) {
-rechazarTareaId = id;
-  const t = allTasks.find(x => x._id === id);
-  if (t) tareaActiva = t;
-  
-  const container = document.getElementById('historialPrevioRechazar');
-  if (container && t) {
-    container.innerHTML = formatearHistorialObservaciones(t.motivo_rechazo || t.observaciones);
-  }
-
+  rechazarTareaId = id;
   document.getElementById('rechazarMotivo').value = '';
   document.getElementById('rechazarOverlay').classList.add('active');
 }
 
 document.getElementById('btnConfirmRechazo').addEventListener('click', async () => {
-  const motivo = document.getElementById('rechazarMotivo').value.trim();  
+  const motivo = document.getElementById('rechazarMotivo').value.trim();
   if (!motivo) { alert('Por favor ingresa el motivo del rechazo para informar al judicante.'); return; }
   document.getElementById('rechazarOverlay').classList.remove('active');
   await cambiarEstado(rechazarTareaId, 'en_proceso', motivo);
@@ -1635,16 +1596,9 @@ function quitarDocCreate() {
 //  MODAL OBSERVACIONES
 // ═══════════════════════════════════════════════════════════════════════
 function abrirObservaciones(tareaId) {
-  const t = allTasks.find(x => x._id === tareaId);
+  const t = allTasks.find(x=>x._id===tareaId);
   if (t) {
     tareaActiva = t;
-    
-    // Cargar historial previo en el modal
-    const prevContainer = document.getElementById('historialPrevioContainer');
-    if (prevContainer) {
-      prevContainer.innerHTML = formatearHistorialObservaciones(t.motivo_rechazo || t.observaciones);
-    }
-
     document.getElementById('obsInput').value = tipoUsuario === 'administrador'
       ? getObsAdmin(t)
       : getObsJudicante(t);
