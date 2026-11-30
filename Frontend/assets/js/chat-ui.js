@@ -190,3 +190,51 @@ function setupChat(prefix) {
 setupChat('A');
 setupChat('B');
 setupChat('C');
+
+
+/* ─── Chat flotante en pantallas pequeñas (solo instancia de Contacto) ─── */
+(function setupMobileChatLauncher() {
+  const chat = document.getElementById('lexim-chatbox');
+  const launcher = document.getElementById('chatMobileLauncher');
+  if (!chat || !launcher) return;
+
+  const head = chat.querySelector('.chat-head');
+  if (!head) return;
+
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'chatbox-mobile-close';
+  close.setAttribute('aria-label', 'Cerrar chat');
+  close.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+  close.style.cssText = 'margin-left:auto;width:34px;height:34px;border:0;border-radius:50%;background:rgba(35,76,88,.08);color:#234c58;cursor:pointer;align-items:center;justify-content:center;flex:0 0 34px;';
+  head.appendChild(close);
+
+  const mobile = window.matchMedia('(max-width: 600px)');
+  const setOpen = (open) => {
+    chat.classList.toggle('is-mobile-open', open);
+    launcher.hidden = !mobile.matches || open;
+    launcher.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const input = chat.querySelector('.chat-input input');
+      window.setTimeout(() => input?.focus(), 80);
+    }
+  };
+
+  const sync = () => {
+    if (!mobile.matches) {
+      chat.classList.remove('is-mobile-open');
+      launcher.hidden = true;
+      launcher.setAttribute('aria-expanded', 'false');
+    } else {
+      launcher.hidden = chat.classList.contains('is-mobile-open');
+    }
+  };
+
+  launcher.addEventListener('click', () => setOpen(true));
+  close.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && chat.classList.contains('is-mobile-open')) setOpen(false);
+  });
+  mobile.addEventListener?.('change', sync);
+  sync();
+})();
