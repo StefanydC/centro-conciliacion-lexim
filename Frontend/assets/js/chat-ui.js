@@ -209,7 +209,7 @@ setupChat('C');
   close.style.cssText = 'margin-left:auto;width:34px;height:34px;border:0;border-radius:50%;background:rgba(35,76,88,.08);color:#234c58;cursor:pointer;align-items:center;justify-content:center;flex:0 0 34px;';
   head.appendChild(close);
 
-  const mobile = window.matchMedia('(max-width: 600px)');
+  const mobile = window.matchMedia('(max-width: 820px)');
   const setOpen = (open) => {
     chat.classList.toggle('is-mobile-open', open);
     launcher.hidden = !mobile.matches || open;
