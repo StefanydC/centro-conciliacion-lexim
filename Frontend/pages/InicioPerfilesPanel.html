@@ -1284,6 +1284,24 @@ if (helpBtn) {
     });
   }
 
+  const userMenuToggleJudic = document.getElementById('user-menu-toggle-judic');
+  const userMenuDropdownJudic = document.getElementById('user-menu-dropdown-judic');
+  if (userMenuToggleJudic && userMenuDropdownJudic) {
+    userMenuToggleJudic.addEventListener('click', () => {
+      const isOpen = userMenuToggleJudic.getAttribute('aria-expanded') === 'true';
+      userMenuToggleJudic.setAttribute('aria-expanded', String(!isOpen));
+      userMenuDropdownJudic.hidden = isOpen;
+    });
+
+    document.addEventListener('click', (event) => {
+      const menu = document.getElementById('user-menu-judic');
+      if (menu && !menu.contains(event.target)) {
+        userMenuDropdownJudic.hidden = true;
+        userMenuToggleJudic.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   const logoutButtons = document.querySelectorAll('.logout-btn');
   const logoutConfirmOverlay = document.getElementById('logoutConfirmOverlay');
   const logoutLoadingOverlay = document.getElementById('logoutLoadingOverlay');
