@@ -309,14 +309,24 @@
           refreshButton.disabled = true;
           refreshButton.classList.add('is-loading');
           refreshButton.setAttribute('aria-busy', 'true');
+          const refreshStatus = document.getElementById('refresh-status-admin');
+          if (refreshStatus) refreshStatus.textContent = 'Actualizando...';
           try {
-            await loadAdminData();
+            await Promise.all([
+              loadAdminData(),
+              new Promise(resolve => setTimeout(resolve, 450))
+            ]);
+            if (refreshStatus) refreshStatus.textContent = 'Actualizado';
           } catch (error) {
             console.error('No fue posible actualizar el panel:', error);
+            if (refreshStatus) refreshStatus.textContent = 'No se pudo actualizar';
           } finally {
             refreshButton.disabled = false;
             refreshButton.classList.remove('is-loading');
             refreshButton.removeAttribute('aria-busy');
+            setTimeout(() => {
+              if (refreshStatus) refreshStatus.textContent = '';
+            }, 2200);
           }
         });
       }
