@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../assets/styles/perfil.css"/>
   <link rel="stylesheet" href="../assets/styles/animations.css"/>
   <style>
+    .panel-loading{padding:8px 0;color:#5a7a84;font-size:.85rem;margin:0}.tb-icon-btn.is-loading i{animation:lexim-spin .8s linear infinite}@keyframes lexim-spin{to{transform:rotate(360deg)}}
     .qcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 8px}
     .qcard{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1.5px solid rgba(35,76,88,.12);border-radius:14px;background:#fff;cursor:pointer;transition:all .18s;text-align:left;width:100%}
     .qcard:hover{border-color:#234c58;background:rgba(35,76,88,.04);transform:translateY(-1px);box-shadow:0 4px 14px rgba(35,76,88,.1)}
@@ -108,7 +109,7 @@
     <header class="topbar">
       <div class="topbar-title">Inicio</div>
       <button class="tb-icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
-      <button class="tb-icon-btn"><i class="fas fa-sync-alt"></i></button>
+      <button class="tb-icon-btn" id="refresh-admin" type="button" title="Actualizar panel" aria-label="Actualizar panel"><i class="fas fa-sync-alt"></i></button>
       <div class="user-pill">
         <div class="u-avatar" id="avatar-admin">AD</div>
         <span class="u-name" id="nombre-admin">Administrador</span>
@@ -123,8 +124,8 @@
 
       <div class="stat-banner admin-grid">
         <div class="scard blue">
-          <div class="scard-label">Casos Pendientes</div>
-          <div class="scard-value" id="stat-casos-pendientes">—</div>
+          <div class="scard-label">Tareas por Revisar</div>
+          <div class="scard-value" id="stat-tareas-revision">—</div>
         </div>
         <div class="scard teal">
           <div class="scard-label">Ingresos del Mes</div>
@@ -145,64 +146,18 @@
           <div class="panel-head">
             <span class="panel-head-title">Agenda Próxima</span>
           </div>
-          <div class="agenda-list" id="agenda-list-admin">
-            <div class="agenda-item">
-              <div class="agenda-icon"><i class="fas fa-gavel"></i></div>
-              <div class="agenda-info">
-                <div class="agenda-title">Audiencia Civil</div>
-                <div class="agenda-sub">Tomino Auditiório to Nariño</div>
-              </div>
-              <div class="agenda-time"><i class="fas fa-circle agenda-dot-success"></i> Hoy, 10:00 AM <i class="fas fa-chevron-right"></i></div>
-            </div>
-            <div class="agenda-item">
-              <div class="agenda-icon"><i class="fas fa-handshake"></i></div>
-              <div class="agenda-info">
-                <div class="agenda-title">Reunión de Conciliación</div>
-                <div class="agenda-sub">Marienteo, Onoirio</div>
-              </div>
-              <div class="agenda-time"><i class="fas fa-circle agenda-dot-warn"></i> Mañana, 3:00 PM <i class="fas fa-chevron-right"></i></div>
-            </div>
-          </div>
+          <div class="agenda-list" id="agenda-list-admin"><p class="panel-loading">Cargando agenda...</p></div>
         </div>
 
         <div class="panel-grid two-col gap-14">
           <div class="panel">
             <div class="panel-head"><span class="panel-head-title">Tareas Recientes</span></div>
-            <div class="task-list" id="task-list-admin">
-              <div class="task-item">
-                <div class="task-dot pending"><i class="fas fa-hourglass-half"></i></div>
-                Revisión de Expediente
-              </div>
-              <div class="task-item">
-                <div class="task-dot done"><i class="fas fa-check"></i></div>
-                Redacción de Informe
-              </div>
-              <div class="task-item">
-                <div class="task-dot urgent"><i class="fas fa-times"></i></div>
-                Preparación de Alegato
-              </div>
-            </div>
+            <div class="task-list" id="task-list-admin"><p class="panel-loading">Cargando tareas...</p></div>
           </div>
 
           <div class="panel">
             <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
-            <div class="notif-list" id="notif-list-admin">
-              <div class="notif-item">
-                <div class="notif-color red"></div>
-                <div class="notif-text">Documento urgente por revisar</div>
-                <i class="fas fa-chevron-right notif-arr"></i>
-              </div>
-              <div class="notif-item">
-                <div class="notif-color amber"></div>
-                <div class="notif-text">Caso "126/2022" por vencer</div>
-                <i class="fas fa-chevron-right notif-arr"></i>
-              </div>
-              <div class="notif-item">
-                <div class="notif-color green"></div>
-                <div class="notif-text">Plazo para presentación mañana</div>
-                <i class="fas fa-chevron-right notif-arr"></i>
-              </div>
-            </div>
+            <div class="notif-list" id="notif-list-admin"><p class="panel-loading">Cargando notificaciones...</p></div>
           </div>
         </div>
       </div>
