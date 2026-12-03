@@ -53,7 +53,7 @@
   const style = document.createElement('style');
   style.textContent = `
     .user-menu-shared{position:relative;display:flex;align-items:center}
-    .user-menu-toggle-shared{display:flex;align-items:center;gap:9px;cursor:pointer;font:inherit}
+    .user-menu-toggle-shared{display:flex;align-items:center;gap:9px;cursor:pointer;font:inherit;padding:0;border:0;background:transparent;color:inherit;appearance:none}
     .user-menu-toggle-shared .u-name{white-space:nowrap}
     .user-menu-chevron-shared{font-size:.62rem;color:#71858b;margin-left:2px}
     .user-menu-dropdown-shared{position:absolute;right:0;top:calc(100% + 8px);z-index:100;min-width:180px;padding:6px;background:#fff;border:1px solid rgba(35,76,88,.14);border-radius:10px;box-shadow:0 8px 24px rgba(18,42,48,.16)}
