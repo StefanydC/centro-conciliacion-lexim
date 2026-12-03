@@ -1081,6 +1081,24 @@ if (helpBtn) {
     if (event.target === quickActionOverlay) closeQuickAction();
   });
 
+  const userMenuToggle = document.getElementById('user-menu-toggle-admin');
+  const userMenuDropdown = document.getElementById('user-menu-dropdown-admin');
+  if (userMenuToggle && userMenuDropdown) {
+    userMenuToggle.addEventListener('click', () => {
+      const isOpen = userMenuToggle.getAttribute('aria-expanded') === 'true';
+      userMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+      userMenuDropdown.hidden = isOpen;
+    });
+
+    document.addEventListener('click', (event) => {
+      const menu = document.getElementById('user-menu-admin');
+      if (menu && !menu.contains(event.target)) {
+        userMenuDropdown.hidden = true;
+        userMenuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   const logoutButtons = document.querySelectorAll('.logout-btn');
   const logoutConfirmOverlay = document.getElementById('logoutConfirmOverlay');
   const logoutLoadingOverlay = document.getElementById('logoutLoadingOverlay');
