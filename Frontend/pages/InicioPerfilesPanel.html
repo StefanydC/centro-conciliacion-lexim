@@ -15,6 +15,7 @@
     .admin-scroll-list .task-item,.admin-scroll-list .notif-item{min-width:0;box-sizing:border-box;align-items:flex-start}
     .admin-scroll-list .task-item{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
     .admin-scroll-list .notif-text{min-width:0;overflow-wrap:anywhere;word-break:normal}
+    .refresh-status{font-size:.7rem;font-weight:600;color:#5a7a84;white-space:nowrap}
     .tb-icon-btn.is-loading i{animation:lexim-spin .8s linear infinite}@keyframes lexim-spin{to{transform:rotate(360deg)}}
     @media(max-width:900px){.admin-workspace{grid-template-columns:1fr}.admin-scroll-list{height:300px;max-height:300px}}
     .user-menu{position:relative}.user-menu .user-pill{font:inherit;cursor:pointer}.user-menu-chevron{font-size:.65rem;color:#71858b;margin-left:3px}
@@ -120,6 +121,7 @@
     <header class="topbar">
       <div class="topbar-title">Inicio</div>
       <button class="tb-icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
+      <span class="refresh-status" id="refresh-status-admin" aria-live="polite"></span>
       <button class="tb-icon-btn" id="refresh-admin" type="button" title="Actualizar panel" aria-label="Actualizar panel"><i class="fas fa-sync-alt"></i></button>
       <div class="user-menu" id="user-menu-admin">
         <button class="user-pill" id="user-menu-toggle-admin" type="button" aria-expanded="false" aria-haspopup="true">
