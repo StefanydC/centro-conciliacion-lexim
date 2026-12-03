@@ -82,12 +82,12 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      min-height: 132px;
+      min-height: 94px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      margin-bottom: 22px;
-      padding: 24px 30px;
+      margin-bottom: 18px;
+      padding: 17px 25px;
       border: 0;
       border-radius: 16px;
       background:
@@ -100,51 +100,60 @@
       content: "";
       position: absolute;
       z-index: -1;
-      width: 230px;
-      height: 230px;
-      right: 7%;
-      top: -135px;
+      width: 185px;
+      height: 185px;
+      right: 6%;
+      top: -125px;
       border: 1px solid rgba(255,255,255,.13);
       border-radius: 50%;
       box-shadow: 0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);
     }
     #main-admin .welcome-eyebrow {
       color: #b9d8df;
-      font-size: .68rem;
-      letter-spacing: .14em;
-      margin-bottom: 9px;
+      font-size: .62rem;
+      letter-spacing: .13em;
+      margin-bottom: 5px;
     }
     #main-admin .welcome-title {
       color: #fff;
-      font-size: clamp(1.35rem,2.2vw,1.8rem);
-      letter-spacing: -.035em;
+      font-size: clamp(1.18rem,1.8vw,1.48rem);
+      letter-spacing: -.025em;
       margin: 0;
     }
     #main-admin .stat-banner.admin-grid {
       grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      gap: 16px;
+      margin-bottom: 22px;
     }
     #main-admin .scard {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      min-height: 122px;
+      min-height: 108px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 22px 24px;
-      border: 1px solid #e6edef;
-      border-top: 3px solid #6e929b;
+      padding: 19px 22px;
+      border: 1px solid rgba(255,255,255,.14);
       border-radius: 13px;
-      background: #fff;
-      box-shadow: 0 4px 14px rgba(22,53,62,.045);
+      box-shadow: 0 5px 16px rgba(22,53,62,.09);
       transition: border-color .18s ease,box-shadow .18s ease,transform .18s ease;
     }
-    #main-admin .scard::after { display: none; }
-    #main-admin .scard.blue { border-top-color: #648ba6; }
-    #main-admin .scard.teal { border-top-color: #548b88; }
-    #main-admin .scard.red { border-top-color: #b77b77; }
+    #main-admin .scard::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 104px;
+      height: 104px;
+      right: -34px;
+      bottom: -58px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 13px rgba(255,255,255,.035),0 0 0 27px rgba(255,255,255,.025);
+    }
+    #main-admin .scard.blue { background: linear-gradient(135deg,#1a4a6e,#2471a3); }
+    #main-admin .scard.teal { background: linear-gradient(135deg,#234c58,#3b7a8d); }
+    #main-admin .scard.red { background: linear-gradient(135deg,#922b21,#c0392b); }
     #main-admin .scard:hover {
       transform: translateY(-2px);
       border-color: #d7e3e6;
@@ -153,29 +162,29 @@
     #main-admin .scard-label {
       position: relative;
       z-index: 1;
-      color: #71858b;
-      font-size: .68rem;
+      color: rgba(255,255,255,.84);
+      font-size: .66rem;
       font-weight: 600;
-      letter-spacing: .075em;
-      margin-bottom: 10px;
+      letter-spacing: .07em;
+      margin-bottom: 8px;
     }
     #main-admin .scard-value {
       position: relative;
       z-index: 1;
-      color: #263f47;
-      font-size: clamp(1.65rem,2.2vw,2rem);
+      color: #fff;
+      font-size: clamp(1.55rem,2vw,1.9rem);
       font-weight: 700;
       letter-spacing: -.04em;
     }
     #main-admin .scard-value.money { font-size: clamp(1.35rem,2vw,1.75rem); }
     #main-admin .admin-workspace {
-      grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr);
-      gap: 20px;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      gap: 18px;
       margin-bottom: 0;
     }
     #main-admin .admin-workspace > .panel {
-      min-height: 430px;
-      border: 1px solid #e7edef;
+      min-height: 405px;
+      border: 1px solid #e5ecee;
       border-radius: 13px;
       background: #fff;
       box-shadow: 0 4px 16px rgba(25,55,63,.04);
@@ -185,10 +194,10 @@
       box-shadow: 0 7px 20px rgba(25,55,63,.065);
     }
     #main-admin .panel-head {
-      min-height: 66px;
-      padding: 17px 22px;
+      min-height: 58px;
+      padding: 15px 20px;
       border-bottom: 1px solid #edf1f2;
-      background: #fff;
+      background: #fbfcfc;
     }
     #main-admin .panel-head-title {
       display: inline-flex;
@@ -203,15 +212,21 @@
       width: 8px;
       height: 8px;
       flex: 0 0 8px;
-      border-radius: 3px;
+      border-radius: 50%;
       background: #397889;
       box-shadow: 0 0 0 4px rgba(57,120,137,.10);
     }
+    #main-admin .admin-workspace > .panel:first-child .task-item { border-left-color: #79a5a1; }
+    #main-admin .admin-workspace > .panel:last-child .notif-item { border-left-color: #86a5bd; }
+    #main-admin .admin-workspace > .panel:last-child .panel-head-title::before {
+      background: #668ba8;
+      box-shadow: 0 0 0 4px rgba(102,139,168,.10);
+    }
     #main-admin .admin-scroll-list {
-      height: 360px;
-      max-height: 360px;
-      min-height: 300px;
-      padding: 8px 12px 12px;
+      height: 335px;
+      max-height: 335px;
+      min-height: 280px;
+      padding: 9px 13px 13px;
       scrollbar-width: thin;
       scrollbar-color: #c5d5d9 transparent;
     }
@@ -220,18 +235,19 @@
       position: relative;
       gap: 12px;
       margin: 5px 2px;
-      padding: 13px 14px;
-      border: 1px solid #f0f3f4;
+      padding: 12px 14px;
+      border: 1px solid #edf1f2;
+      border-left: 3px solid #9bb9bf;
       border-radius: 9px;
-      background: #fff;
+      background: #fbfcfc;
       color: #29434b;
       line-height: 1.5;
       transition: background .18s ease,border-color .18s ease,transform .18s ease;
     }
     #main-admin .admin-scroll-list .task-item:hover,
     #main-admin .admin-scroll-list .notif-item:hover {
-      background: #f8fafb;
-      border-color: #e1eaec;
+      background: #f3f7f8;
+      border-color: #dce7e9;
     }
     #main-admin .admin-scroll-list .task-dot {
       margin-top: 1px;
@@ -296,11 +312,11 @@
     @media(max-width:640px) {
       #main-admin .topbar { padding: 0 14px; gap: 7px; }
       #main-admin .content { padding: 16px 13px 26px; }
-      #main-admin .welcome-strip { min-height: 116px; padding: 20px; }
+      #main-admin .welcome-strip { min-height: 88px; padding: 16px 19px; }
       #main-admin .stat-banner.admin-grid { grid-template-columns: 1fr; gap: 11px; }
-      #main-admin .scard { min-height: 104px; padding: 18px 20px; }
-      #main-admin .admin-scroll-list { height: 310px; max-height: 310px; min-height: 250px; }
-      #main-admin .admin-workspace > .panel { min-height: 380px; }
+      #main-admin .scard { min-height: 96px; padding: 17px 19px; }
+      #main-admin .admin-scroll-list { height: 300px; max-height: 300px; min-height: 240px; }
+      #main-admin .admin-workspace > .panel { min-height: 360px; }
     }
 
   </style>
