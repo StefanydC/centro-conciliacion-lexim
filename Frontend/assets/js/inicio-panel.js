@@ -97,9 +97,13 @@
       apiFetch('/notifications?limit=3')
     ]);
 
-    // Casos pendientes
-    const elCasos = document.getElementById('stat-casos-pendientes');
-    if (elCasos) elCasos.textContent = concilData ? (concilData.total ?? 0) : '—';
+    // Tareas que requieren revisión del administrador
+    const elTareasRevision = document.getElementById('stat-tareas-revision');
+    if (elTareasRevision) {
+      elTareasRevision.textContent = tareasData
+        ? (tareasData.data || []).filter(t => t.estado === 'revision').length
+        : '—';
+    }
 
     // Ingresos / Egresos del mes
     if (finanzasData && finanzasData.porMes) {
@@ -160,6 +164,8 @@
             </div>
           </div>`).join('');
       }
+    } else if (elAgenda) {
+      elAgenda.innerHTML = '<p class="panel-loading">No fue posible cargar la agenda.</p>';
     }
 
     // Tareas recientes
@@ -180,6 +186,8 @@
           </div>`;
         }).join('');
       }
+    } else if (elTareas) {
+      elTareas.innerHTML = '<p class="panel-loading">No fue posible cargar las tareas.</p>';
     }
 
     // Notificaciones (panel pequeño)
@@ -196,6 +204,8 @@
             <i class="fas fa-chevron-right notif-arr"></i>
           </div>`).join('');
       }
+    } else if (elNotif) {
+      elNotif.innerHTML = '<p class="panel-loading">No fue posible cargar las notificaciones.</p>';
     }
   }
 
@@ -333,6 +343,22 @@
       loadJudicanteData();
     } else {
       loadAdminData();
+      const refreshButton = document.getElementById('refresh-admin');
+      if (refreshButton) {
+        refreshButton.addEventListener('click', async () => {
+          if (refreshButton.disabled) return;
+          refreshButton.disabled = true;
+          refreshButton.classList.add('is-loading');
+          refreshButton.setAttribute('aria-busy', 'true');
+          try {
+            await loadAdminData();
+          } finally {
+            refreshButton.disabled = false;
+            refreshButton.classList.remove('is-loading');
+            refreshButton.removeAttribute('aria-busy');
+          }
+        });
+      }
     }
   }
 
