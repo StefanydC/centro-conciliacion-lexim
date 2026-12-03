@@ -9,7 +9,14 @@
   <link rel="stylesheet" href="../assets/styles/perfil.css"/>
   <link rel="stylesheet" href="../assets/styles/animations.css"/>
   <style>
-    .panel-loading{padding:8px 0;color:#5a7a84;font-size:.85rem;margin:0}.tb-icon-btn.is-loading i{animation:lexim-spin .8s linear infinite}@keyframes lexim-spin{to{transform:rotate(360deg)}}
+    .panel-loading{display:block;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:22px 18px;color:#5a7a84;font-size:.85rem;line-height:1.45;text-align:center;overflow-wrap:anywhere;white-space:normal}
+    .admin-workspace{align-items:stretch}.admin-workspace>.panel{min-width:0}
+    .admin-scroll-list{box-sizing:border-box;height:330px;max-height:330px;min-height:220px;padding:4px 0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+    .admin-scroll-list .task-item,.admin-scroll-list .notif-item{min-width:0;box-sizing:border-box;align-items:flex-start}
+    .admin-scroll-list .task-item{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+    .admin-scroll-list .notif-text{min-width:0;overflow-wrap:anywhere;word-break:normal}
+    .tb-icon-btn.is-loading i{animation:lexim-spin .8s linear infinite}@keyframes lexim-spin{to{transform:rotate(360deg)}}
+    @media(max-width:900px){.admin-workspace{grid-template-columns:1fr}.admin-scroll-list{height:300px;max-height:300px}}
     .user-menu{position:relative}.user-menu .user-pill{font:inherit;cursor:pointer}.user-menu-chevron{font-size:.65rem;color:#71858b;margin-left:3px}
     .user-menu-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:180px;padding:6px;background:#fff;border:1px solid rgba(35,76,88,.14);border-radius:10px;box-shadow:0 8px 24px rgba(18,42,48,.16);z-index:30}
     .user-menu-dropdown[hidden]{display:none}.user-menu-logout{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:7px;background:transparent;color:#a33b3b;font:600 .82rem Montserrat,sans-serif;text-align:left;cursor:pointer}
@@ -145,71 +152,18 @@
           <div class="scard-label">Egresos del Mes</div>
           <div class="scard-value money"><span id="stat-egresos-mes">—</span><small class="money-decimals" id="stat-egresos-dec"></small></div>
         </div>
-        <div class="scard green">
-          <div class="scard-label">Documentos en Proceso</div>
-          <div class="scard-value" id="stat-docs-proceso">—</div>
-        </div>
       </div>
 
-      <div class="panel-grid two-col mb-14">
+      <div class="panel-grid two-col admin-workspace mb-14">
         <div class="panel">
-          <div class="panel-head">
-            <span class="panel-head-title">Agenda Próxima</span>
-          </div>
-          <div class="agenda-list" id="agenda-list-admin"><p class="panel-loading">Cargando agenda...</p></div>
+          <div class="panel-head"><span class="panel-head-title">Tareas recientes</span></div>
+          <div class="task-list admin-scroll-list" id="task-list-admin"><p class="panel-loading">Cargando tareas...</p></div>
         </div>
-
-        <div class="panel-grid two-col gap-14">
-          <div class="panel">
-            <div class="panel-head"><span class="panel-head-title">Tareas Recientes</span></div>
-            <div class="task-list" id="task-list-admin"><p class="panel-loading">Cargando tareas...</p></div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
-            <div class="notif-list" id="notif-list-admin"><p class="panel-loading">Cargando notificaciones...</p></div>
-          </div>
+        <div class="panel">
+          <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
+          <div class="notif-list admin-scroll-list" id="notif-list-admin"><p class="panel-loading">Cargando notificaciones...</p></div>
         </div>
       </div>
-
-      <div class="panel">
-        <div class="panel-head"><span class="panel-head-title">Accesos Rápidos</span></div>
-        <div class="qcard-grid">
-          <button class="qcard" data-quick="nuevo-usuario" type="button">
-            <div class="qcard-icon blue"><i class="fas fa-user-plus"></i></div>
-            <div class="qcard-text">
-              <div class="qcard-title">Nuevo Usuario</div>
-              <div class="qcard-desc">Registrar nuevo perfil</div>
-            </div>
-            <i class="fas fa-chevron-right qcard-arr"></i>
-          </button>
-          <button class="qcard" data-quick="asignar-tarea" type="button">
-            <div class="qcard-icon teal"><i class="fas fa-tasks"></i></div>
-            <div class="qcard-text">
-              <div class="qcard-title">Asignar Tarea</div>
-              <div class="qcard-desc">Crear y asignar al judicante</div>
-            </div>
-            <i class="fas fa-chevron-right qcard-arr"></i>
-          </button>
-          <button class="qcard" data-quick="agendar-evento" type="button">
-            <div class="qcard-icon green"><i class="fas fa-calendar-plus"></i></div>
-            <div class="qcard-text">
-              <div class="qcard-title">Agendar Evento</div>
-              <div class="qcard-desc">Nuevo evento en agenda</div>
-            </div>
-            <i class="fas fa-chevron-right qcard-arr"></i>
-          </button>
-          <button class="qcard" data-quick="agregar-documento" type="button">
-            <div class="qcard-icon amber"><i class="fas fa-file-upload"></i></div>
-            <div class="qcard-text">
-              <div class="qcard-title">Agregar Documento</div>
-              <div class="qcard-desc">Subir archivo al expediente</div>
-            </div>
-            <i class="fas fa-chevron-right qcard-arr"></i>
-          </button>
-        </div>
-      </div>
-
     </div>
   </div>
 
