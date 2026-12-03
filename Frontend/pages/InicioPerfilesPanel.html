@@ -15,7 +15,6 @@
     .admin-scroll-list .task-item,.admin-scroll-list .notif-item{min-width:0;box-sizing:border-box;align-items:flex-start}
     .admin-scroll-list .task-item{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
     .admin-scroll-list .notif-text{min-width:0;overflow-wrap:anywhere;word-break:normal}
-    .refresh-status{font-size:.7rem;font-weight:600;color:#5a7a84;white-space:nowrap}
     .tb-icon-btn.is-loading i{animation:lexim-spin .8s linear infinite}@keyframes lexim-spin{to{transform:rotate(360deg)}}
     @media(max-width:900px){.admin-workspace{grid-template-columns:1fr}.admin-scroll-list{height:300px;max-height:300px}}
     .user-menu{position:relative}.user-menu .user-pill{font:inherit;cursor:pointer}.user-menu-chevron{font-size:.65rem;color:#71858b;margin-left:3px}
@@ -94,8 +93,8 @@
       background:
         radial-gradient(circle at 86% 25%,rgba(255,255,255,.13) 0 2px,transparent 3px),
         radial-gradient(circle at 91% 78%,rgba(255,255,255,.09) 0 70px,transparent 71px),
-        linear-gradient(112deg,#183d48 0%,#234c58 52%,#347184 100%);
-      box-shadow: 0 12px 28px rgba(24,61,72,.16);
+        linear-gradient(112deg,#234c58 0%,#2b5965 58%,#3a6c78 100%);
+      box-shadow: 0 8px 20px rgba(24,61,72,.10);
     }
     #main-admin .welcome-strip::after {
       content: "";
@@ -130,43 +129,43 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      min-height: 126px;
+      min-height: 122px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 22px 24px;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 15px;
-      box-shadow: 0 8px 22px rgba(22,53,62,.11);
+      border: 1px solid #e6edef;
+      border-top: 3px solid #6e929b;
+      border-radius: 13px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(22,53,62,.045);
+      transition: border-color .18s ease,box-shadow .18s ease,transform .18s ease;
     }
-    #main-admin .scard::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: 118px;
-      height: 118px;
-      right: -30px;
-      bottom: -58px;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 50%;
-      box-shadow: 0 0 0 15px rgba(255,255,255,.045),0 0 0 31px rgba(255,255,255,.03);
+    #main-admin .scard::after { display: none; }
+    #main-admin .scard.blue { border-top-color: #648ba6; }
+    #main-admin .scard.teal { border-top-color: #548b88; }
+    #main-admin .scard.red { border-top-color: #b77b77; }
+    #main-admin .scard:hover {
+      transform: translateY(-2px);
+      border-color: #d7e3e6;
+      box-shadow: 0 8px 20px rgba(22,53,62,.07);
     }
-    #main-admin .scard.blue { background: linear-gradient(125deg,#244f70,#347fa5); }
-    #main-admin .scard.teal { background: linear-gradient(125deg,#1d4651,#34798a); }
-    #main-admin .scard.red { background: linear-gradient(125deg,#843d3b,#bd5b51); }
     #main-admin .scard-label {
       position: relative;
       z-index: 1;
-      color: rgba(255,255,255,.82);
+      color: #71858b;
       font-size: .68rem;
-      letter-spacing: .085em;
-      margin-bottom: 12px;
+      font-weight: 600;
+      letter-spacing: .075em;
+      margin-bottom: 10px;
     }
     #main-admin .scard-value {
       position: relative;
       z-index: 1;
-      font-size: clamp(1.7rem,2.3vw,2.15rem);
-      letter-spacing: -.045em;
+      color: #263f47;
+      font-size: clamp(1.65rem,2.2vw,2rem);
+      font-weight: 700;
+      letter-spacing: -.04em;
     }
     #main-admin .scard-value.money { font-size: clamp(1.35rem,2vw,1.75rem); }
     #main-admin .admin-workspace {
@@ -176,21 +175,20 @@
     }
     #main-admin .admin-workspace > .panel {
       min-height: 430px;
-      border: 1px solid #e1e9eb;
-      border-radius: 15px;
-      background: rgba(255,255,255,.94);
-      box-shadow: 0 7px 22px rgba(25,55,63,.055);
-      transition: transform .2s ease,box-shadow .2s ease;
+      border: 1px solid #e7edef;
+      border-radius: 13px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(25,55,63,.04);
+      transition: box-shadow .2s ease;
     }
     #main-admin .admin-workspace > .panel:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(25,55,63,.085);
+      box-shadow: 0 7px 20px rgba(25,55,63,.065);
     }
     #main-admin .panel-head {
       min-height: 66px;
       padding: 17px 22px;
       border-bottom: 1px solid #edf1f2;
-      background: linear-gradient(180deg,#fff,#fbfcfc);
+      background: #fff;
     }
     #main-admin .panel-head-title {
       display: inline-flex;
@@ -223,8 +221,8 @@
       gap: 12px;
       margin: 5px 2px;
       padding: 13px 14px;
-      border: 1px solid #edf1f2;
-      border-radius: 10px;
+      border: 1px solid #f0f3f4;
+      border-radius: 9px;
       background: #fff;
       color: #29434b;
       line-height: 1.5;
@@ -232,9 +230,8 @@
     }
     #main-admin .admin-scroll-list .task-item:hover,
     #main-admin .admin-scroll-list .notif-item:hover {
-      background: #f5f9fa;
-      border-color: #d5e4e7;
-      transform: translateX(2px);
+      background: #f8fafb;
+      border-color: #e1eaec;
     }
     #main-admin .admin-scroll-list .task-dot {
       margin-top: 1px;
@@ -285,7 +282,6 @@
       height: 31px;
       border-radius: 9px;
     }
-    #main-admin .refresh-status { min-width: 80px; text-align: right; }
     #main-admin .admin-scroll-list::-webkit-scrollbar { width: 6px; }
     #main-admin .admin-scroll-list::-webkit-scrollbar-thumb {
       background: #c7d7db;
@@ -305,7 +301,6 @@
       #main-admin .scard { min-height: 104px; padding: 18px 20px; }
       #main-admin .admin-scroll-list { height: 310px; max-height: 310px; min-height: 250px; }
       #main-admin .admin-workspace > .panel { min-height: 380px; }
-      #main-admin .refresh-status { min-width: 0; font-size: .62rem; }
     }
 
   </style>
@@ -371,7 +366,6 @@
     <header class="topbar">
       <div class="topbar-title">Inicio</div>
       <button class="tb-icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
-      <span class="refresh-status" id="refresh-status-admin" aria-live="polite"></span>
       <button class="tb-icon-btn" id="refresh-admin" type="button" title="Actualizar panel" aria-label="Actualizar panel"><i class="fas fa-sync-alt"></i></button>
       <div class="user-menu" id="user-menu-admin">
         <button class="user-pill" id="user-menu-toggle-admin" type="button" aria-expanded="false" aria-haspopup="true">
