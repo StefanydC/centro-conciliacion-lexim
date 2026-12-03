@@ -168,10 +168,9 @@
 
   // ===== JUDICANTE =====
   async function loadJudicanteData() {
-    const [tareasData, agendaData, notifData] = await Promise.all([
+    const [tareasData, notifData] = await Promise.all([
       apiFetch('/tasks/'),
-      apiFetch('/agenda/'),
-      apiFetch('/notifications?limit=3')
+      apiFetch('/notifications?limit=20')
     ]);
 
     // Tareas pendientes
@@ -188,62 +187,45 @@
       elDocsAsig.textContent = count;
     }
 
-    // Próxima cita
-    const elCitaTime = document.getElementById('stat-proxima-cita-time');
-    const elCitaName = document.getElementById('stat-proxima-cita-name');
-    if (agendaData) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const upcoming = (agendaData.data || [])
-        .filter(e => new Date(e.fecha + 'T00:00:00') >= today)
-        .sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
-
-      if (upcoming.length) {
-        const next = upcoming[0];
-        if (elCitaTime) elCitaTime.textContent = formatRelativeDate(next.fecha, next.hora);
-        if (elCitaName) elCitaName.textContent = next.titulo;
-      } else {
-        if (elCitaTime) elCitaTime.textContent = 'Sin citas';
-        if (elCitaName) elCitaName.textContent = '';
-      }
-    }
-
-    // Calendario semanal
-    buildWeekCalendar(agendaData);
-
     // Tareas recientes del judicante
     const elTareas = document.getElementById('task-list-judic');
-    if (elTareas && tareasData) {
-      const recent = (tareasData.data || [])
-        .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
-        .slice(0, 4);
-
-      if (!recent.length) {
-        elTareas.innerHTML = '<p style="padding:8px 0;color:#5a7a84;font-size:.85rem;">No tienes tareas asignadas.</p>';
+    if (elTareas) {
+      if (!tareasData) {
+        elTareas.innerHTML = '<p class="panel-loading">No fue posible cargar las tareas.</p>';
       } else {
-        elTareas.innerHTML = recent.map(t => {
-          const { cls, icon } = taskDot(t.estado);
-          return `<div class="task-item">
-            <div class="task-dot ${cls}"><i class="fas ${icon}"></i></div>
-            ${escapeHtml(t.descripcion)}
-          </div>`;
-        }).join('');
+        const recent = (tareasData.data || [])
+          .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        if (!recent.length) {
+          elTareas.innerHTML = '<p class="panel-loading">No tienes tareas asignadas.</p>';
+        } else {
+          elTareas.innerHTML = recent.map(t => {
+            const { cls, icon } = taskDot(t.estado);
+            return `<div class="task-item">
+              <div class="task-dot ${cls}"><i class="fas ${icon}"></i></div>
+              ${escapeHtml(t.descripcion)}
+            </div>`;
+          }).join('');
+        }
       }
     }
 
-    // Notificaciones (panel pequeño)
+    // Notificaciones del judicante
     const elNotif = document.getElementById('notif-list-judic');
-    if (elNotif && notifData) {
-      const items = (notifData.data || []).slice(0, 3);
-      if (!items.length) {
-        elNotif.innerHTML = '<p style="padding:8px 0;color:#5a7a84;font-size:.85rem;">Sin notificaciones.</p>';
+    if (elNotif) {
+      if (!notifData) {
+        elNotif.innerHTML = '<p class="panel-loading">No fue posible cargar las notificaciones.</p>';
       } else {
-        elNotif.innerHTML = items.map(n => `
-          <div class="notif-item">
-            <div class="notif-color ${notifColor(n.tipo)}"></div>
-            <div class="notif-text">${escapeHtml(n.titulo || n.mensaje || 'Notificación')}</div>
-            <i class="fas fa-chevron-right notif-arr"></i>
-          </div>`).join('');
+        const items = notifData.data || [];
+        if (!items.length) {
+          elNotif.innerHTML = '<p class="panel-loading">Sin notificaciones.</p>';
+        } else {
+          elNotif.innerHTML = items.map(n => `
+            <div class="notif-item">
+              <div class="notif-color ${notifColor(n.tipo)}"></div>
+              <div class="notif-text">${escapeHtml(n.titulo || n.mensaje || 'Notificación')}</div>
+              <i class="fas fa-chevron-right notif-arr"></i>
+            </div>`).join('');
+        }
       }
     }
   }
@@ -296,40 +278,32 @@
 
   function init() {
     const tipo = localStorage.getItem('tipo_usuario') || 'administrador';
-    if (tipo === 'judicante') {
-      loadJudicanteData();
-    } else {
-      loadAdminData();
-      const refreshButton = document.getElementById('refresh-admin');
-      if (refreshButton && !refreshButton.dataset.bound) {
-        refreshButton.dataset.bound = 'true';
-        refreshButton.addEventListener('click', async (event) => {
-          event.preventDefault();
-          if (refreshButton.disabled) return;
-          refreshButton.disabled = true;
-          refreshButton.classList.add('is-loading');
-          refreshButton.setAttribute('aria-busy', 'true');
-          const refreshStatus = document.getElementById('refresh-status-admin');
-          if (refreshStatus) refreshStatus.textContent = 'Actualizando...';
-          try {
-            await Promise.all([
-              loadAdminData(),
-              new Promise(resolve => setTimeout(resolve, 450))
-            ]);
-            if (refreshStatus) refreshStatus.textContent = 'Actualizado';
-          } catch (error) {
-            console.error('No fue posible actualizar el panel:', error);
-            if (refreshStatus) refreshStatus.textContent = 'No se pudo actualizar';
-          } finally {
-            refreshButton.disabled = false;
-            refreshButton.classList.remove('is-loading');
-            refreshButton.removeAttribute('aria-busy');
-            setTimeout(() => {
-              if (refreshStatus) refreshStatus.textContent = '';
-            }, 2200);
-          }
-        });
-      }
+    const isJudicante = tipo === 'judicante';
+    const loadDashboard = isJudicante ? loadJudicanteData : loadAdminData;
+    loadDashboard();
+
+    const refreshButton = document.getElementById(isJudicante ? 'refresh-judic' : 'refresh-admin');
+    if (refreshButton && !refreshButton.dataset.bound) {
+      refreshButton.dataset.bound = 'true';
+      refreshButton.addEventListener('click', async (event) => {
+        event.preventDefault();
+        if (refreshButton.disabled) return;
+        refreshButton.disabled = true;
+        refreshButton.classList.add('is-loading');
+        refreshButton.setAttribute('aria-busy', 'true');
+        try {
+          await Promise.all([
+            loadDashboard(),
+            new Promise(resolve => setTimeout(resolve, 450))
+          ]);
+        } catch (error) {
+          console.error('No fue posible actualizar el panel:', error);
+        } finally {
+          refreshButton.disabled = false;
+          refreshButton.classList.remove('is-loading');
+          refreshButton.removeAttribute('aria-busy');
+        }
+      });
     }
   }
 
