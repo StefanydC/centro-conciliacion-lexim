@@ -76,7 +76,7 @@
 
   function openLogoutConfirmation() {
     const overlay = document.getElementById('sharedLogoutConfirm');
-    if (overlay) overlay.classList.add('active');
+    if (overlay) { overlay.classList.add('active'); overlay.setAttribute('aria-hidden', 'false'); }
   }
 
   const confirmOverlay = document.createElement('div');
@@ -98,13 +98,13 @@
   loadingOverlay.id = 'sharedLogoutLoading';
   loadingOverlay.innerHTML = `
     <div class="logout-loader">
-      <div class="logout-spinner"></div>
+      <div class="logout-spinner" id="sharedLogoutSpinner"></div>
       <div class="logout-status" id="sharedLogoutStatus">Cerrando sesión...</div>
       <div class="logout-note" id="sharedLogoutNote">Por favor espera un momento.</div>
     </div>`;
   document.body.append(confirmOverlay, loadingOverlay);
 
-  const closeConfirmation = () => confirmOverlay.classList.remove('active');
+  const closeConfirmation = () => { confirmOverlay.classList.remove('active'); confirmOverlay.setAttribute('aria-hidden', 'true'); };
   document.getElementById('sharedCancelLogout').addEventListener('click', closeConfirmation);
   confirmOverlay.addEventListener('click', event => {
     if (event.target === confirmOverlay) closeConfirmation();
@@ -127,8 +127,18 @@
 
     ['usuario', 'tipo_usuario', 'rol', 'token'].forEach(key => localStorage.removeItem(key));
     loadingOverlay.classList.add('active');
-    document.getElementById('sharedLogoutStatus').textContent = 'Sesión cerrada exitosamente';
-    document.getElementById('sharedLogoutNote').textContent = 'Redirigiendo al inicio...';
-    window.setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+    loadingOverlay.setAttribute('aria-hidden', 'false');
+    const spinner = document.getElementById('sharedLogoutSpinner');
+    const status = document.getElementById('sharedLogoutStatus');
+    const note = document.getElementById('sharedLogoutNote');
+    spinner.style.display = 'block';
+    status.textContent = 'Cerrando sesión...';
+    note.textContent = 'Por favor espera un momento.';
+    window.setTimeout(() => {
+      spinner.style.display = 'none';
+      status.textContent = 'Sesión cerrada exitosamente';
+      note.textContent = 'Redirigiendo al inicio...';
+    }, 1400);
+    window.setTimeout(() => { window.location.href = 'login.html'; }, 2400);
   });
 })();
