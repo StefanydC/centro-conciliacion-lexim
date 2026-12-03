@@ -362,6 +362,26 @@
       #main-judic .judic-overview { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
       #main-judic .stat-banner.judic-grid .scard { min-height:155px; }
     }
+    /* Distribución final del dashboard judicante: métricas en fila y paneles en dos columnas */
+    #main-judic .judic-overview { display:block; }
+    #main-judic .judic-welcome { width:100%; margin:0; }
+    #main-judic .stat-banner.judic-grid { height:auto; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; }
+    #main-judic .stat-banner.judic-grid .scard { min-height:112px; }
+    #main-judic .judic-workspace { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }
+    #main-judic .judic-workspace > .panel { min-width:0; min-height:405px; }
+    #main-judic .judic-workspace .judic-scroll-list { height:335px; max-height:335px; min-height:280px; }
+    @media(max-width:1000px) {
+      #main-judic .judic-workspace { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+      #main-judic .judic-workspace > .panel { min-height:390px; }
+    }
+    @media(max-width:640px) {
+      #main-judic .stat-banner.judic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      #main-judic .stat-banner.judic-grid .scard { min-height:100px; padding:15px 13px; }
+      #main-judic .judic-workspace { grid-template-columns:1fr; gap:13px; }
+      #main-judic .judic-workspace > .panel { min-height:0; }
+      #main-judic .judic-workspace .judic-scroll-list { height:260px; max-height:260px; min-height:200px; }
+    }
+
     @media(max-width:640px) {
       #main-judic .topbar { padding:0 14px; gap:7px; }
       #main-judic .content { padding:16px 13px 26px; gap:13px; }
@@ -505,33 +525,32 @@
     </header>
     <div class="content">
 
-      <div class="judic-overview">
-        <div class="judic-side-column">
-          <div class="welcome-strip judic-welcome">
-            <p class="welcome-eyebrow">Portal Privado</p>
-            <h1 class="welcome-title" id="welcome-title-judic">Bienvenido a tu panel</h1>
-          </div>
-          <section class="panel judic-notifications-panel">
-            <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
-            <div class="notif-list judic-scroll-list" id="notif-list-judic"><p class="panel-loading">Cargando notificaciones...</p></div>
-          </section>
+      <div class="welcome-strip judic-welcome">
+        <p class="welcome-eyebrow">Portal Privado</p>
+        <h1 class="welcome-title" id="welcome-title-judic">Bienvenido a tu panel</h1>
+      </div>
+
+      <div class="stat-banner judic-grid">
+        <div class="scard teal">
+          <div class="scard-label">Tareas Pendientes</div>
+          <div class="scard-value" id="stat-tareas-pendientes">—</div>
         </div>
-        <div class="stat-banner judic-grid">
-          <div class="scard teal">
-            <div class="scard-label">Tareas Pendientes</div>
-            <div class="scard-value" id="stat-tareas-pendientes">—</div>
-          </div>
-          <div class="scard blue">
-            <div class="scard-label">Documentos Asignados</div>
-            <div class="scard-value" id="stat-docs-asignados">—</div>
-          </div>
+        <div class="scard blue">
+          <div class="scard-label">Documentos Asignados</div>
+          <div class="scard-value" id="stat-docs-asignados">—</div>
         </div>
       </div>
 
-      <section class="panel judic-tasks-panel">
-        <div class="panel-head"><span class="panel-head-title">Mis tareas recientes</span></div>
-        <div class="task-list judic-scroll-list" id="task-list-judic"><p class="panel-loading">Cargando tareas...</p></div>
-      </section>
+      <div class="judic-workspace">
+        <section class="panel judic-tasks-panel">
+          <div class="panel-head"><span class="panel-head-title">Mis tareas recientes</span></div>
+          <div class="task-list judic-scroll-list" id="task-list-judic"><p class="panel-loading">Cargando tareas...</p></div>
+        </section>
+        <section class="panel judic-notifications-panel">
+          <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
+          <div class="notif-list judic-scroll-list" id="notif-list-judic"><p class="panel-loading">Cargando notificaciones...</p></div>
+        </section>
+      </div>
     </div>
   </div>
 
