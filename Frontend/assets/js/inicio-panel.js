@@ -5,7 +5,7 @@
 
   async function apiFetch(url) {
     try {
-      const res = await fetch('/api' + url, { headers: { Authorization: `Bearer ${getToken()}` } });
+      const res = await fetch('/api' + url, { cache: 'no-store', headers: { Authorization: `Bearer ${getToken()}` } });
       if (!res.ok) return null;
       return res.json();
     } catch (_) {
@@ -89,11 +89,10 @@
 
   // ===== ADMIN =====
   async function loadAdminData() {
-    const [finanzasData, tareasData, agendaData, notifData] = await Promise.all([
+    const [finanzasData, tareasData, notifData] = await Promise.all([
       apiFetch('/finanzas/grafica'),
       apiFetch('/tasks/'),
-      apiFetch('/agenda/'),
-      apiFetch('/notifications?limit=3')
+      apiFetch('/notifications?limit=20')
     ]);
 
     // Tareas que requieren revisión del administrador
@@ -127,55 +126,14 @@
       }
     }
 
-    // Documentos en proceso (tareas en revisión o en_proceso que tienen documento)
-    const elDocs = document.getElementById('stat-docs-proceso');
-    if (elDocs && tareasData) {
-      const count = (tareasData.data || []).filter(
-        t => (t.estado === 'revision' || t.estado === 'en_proceso') && (t.documento_judicante || t.documento_admin)
-      ).length;
-      elDocs.textContent = count;
-    }
-
-    // Agenda próxima
-    const elAgenda = document.getElementById('agenda-list-admin');
-    if (elAgenda && agendaData) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const upcoming = (agendaData.data || [])
-        .filter(e => new Date(e.fecha + 'T00:00:00') >= today)
-        .sort((a, b) => new Date(a.fecha) - new Date(b.fecha))
-        .slice(0, 3);
-
-      if (!upcoming.length) {
-        elAgenda.innerHTML = '<p style="padding:12px 0;color:#5a7a84;font-size:.85rem;">No hay eventos próximos.</p>';
-      } else {
-        elAgenda.innerHTML = upcoming.map(e => `
-          <div class="agenda-item">
-            <div class="agenda-icon"><i class="fas ${agendaIcon(e.tipo)}"></i></div>
-            <div class="agenda-info">
-              <div class="agenda-title">${escapeHtml(e.titulo)}</div>
-              <div class="agenda-sub">${escapeHtml(e.lugar || e.caso || '')}</div>
-            </div>
-            <div class="agenda-time">
-              <i class="fas fa-circle ${agendaDotClass(e.fecha)}"></i>
-              ${escapeHtml(formatRelativeDate(e.fecha, e.hora))}
-              <i class="fas fa-chevron-right"></i>
-            </div>
-          </div>`).join('');
-      }
-    } else if (elAgenda) {
-      elAgenda.innerHTML = '<p class="panel-loading">No fue posible cargar la agenda.</p>';
-    }
-
     // Tareas recientes
     const elTareas = document.getElementById('task-list-admin');
     if (elTareas && tareasData) {
       const recent = (tareasData.data || [])
-        .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
-        .slice(0, 4);
+        .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
       if (!recent.length) {
-        elTareas.innerHTML = '<p style="padding:8px 0;color:#5a7a84;font-size:.85rem;">No hay tareas.</p>';
+        elTareas.innerHTML = '<p class="panel-loading">No hay tareas registradas.</p>';
       } else {
         elTareas.innerHTML = recent.map(t => {
           const { cls, icon } = taskDot(t.estado);
@@ -192,9 +150,9 @@
     // Notificaciones (panel pequeño)
     const elNotif = document.getElementById('notif-list-admin');
     if (elNotif && notifData) {
-      const items = (notifData.data || []).slice(0, 3);
+      const items = (notifData.data || []);
       if (!items.length) {
-        elNotif.innerHTML = '<p style="padding:8px 0;color:#5a7a84;font-size:.85rem;">Sin notificaciones.</p>';
+        elNotif.innerHTML = '<p class="panel-loading">No hay notificaciones.</p>';
       } else {
         elNotif.innerHTML = items.map(n => `
           <div class="notif-item">
@@ -343,14 +301,18 @@
     } else {
       loadAdminData();
       const refreshButton = document.getElementById('refresh-admin');
-      if (refreshButton) {
-        refreshButton.addEventListener('click', async () => {
+      if (refreshButton && !refreshButton.dataset.bound) {
+        refreshButton.dataset.bound = 'true';
+        refreshButton.addEventListener('click', async (event) => {
+          event.preventDefault();
           if (refreshButton.disabled) return;
           refreshButton.disabled = true;
           refreshButton.classList.add('is-loading');
           refreshButton.setAttribute('aria-busy', 'true');
           try {
             await loadAdminData();
+          } catch (error) {
+            console.error('No fue posible actualizar el panel:', error);
           } finally {
             refreshButton.disabled = false;
             refreshButton.classList.remove('is-loading');
