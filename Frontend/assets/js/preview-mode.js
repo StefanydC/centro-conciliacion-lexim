@@ -18,7 +18,12 @@
     correo: 'preview@lexim.local'
   }));
 
-  localStorage.setItem('tipo_usuario', 'administrador');
+  // Permite alternar el perfil desde la URL sin credenciales reales.
+  const perfilPreview = params.get('role') === 'judicante'
+    ? 'judicante'
+    : 'administrador';
+
+  localStorage.setItem('tipo_usuario', perfilPreview);
 
   // Datos ficticios para visualizar el dashboard.
   const hoy = new Date();
