@@ -89,8 +89,7 @@
 
   // ===== ADMIN =====
   async function loadAdminData() {
-    const [concilData, finanzasData, tareasData, agendaData, notifData] = await Promise.all([
-      apiFetch('/conciliacion?estado=pendiente&limit=200'),
+    const [finanzasData, tareasData, agendaData, notifData] = await Promise.all([
       apiFetch('/finanzas/grafica'),
       apiFetch('/tasks/'),
       apiFetch('/agenda/'),
