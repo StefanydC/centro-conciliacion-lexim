@@ -319,6 +319,57 @@
       #main-admin .admin-workspace > .panel { min-height: 360px; }
     }
 
+
+    /* Panel de judicante: misma identidad visual y jerarquía que administrador */
+    #main-judic { background:#f1f5f6; }
+    #main-judic .topbar { height:66px; padding:0 30px; border-bottom-color:rgba(35,76,88,.09); box-shadow:0 3px 14px rgba(20,48,56,.045); }
+    #main-judic .topbar-title { font-size:.94rem; letter-spacing:.01em; }
+    #main-judic .content { padding:26px 30px 42px; background:radial-gradient(ellipse at 88% 2%,rgba(74,130,142,.075),transparent 32%),linear-gradient(180deg,#f3f7f8 0%,#edf2f3 100%); display:flex; flex-direction:column; gap:18px; }
+    #main-judic .judic-overview { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:18px; align-items:stretch; }
+    #main-judic .judic-welcome { min-height:0; height:100%; box-sizing:border-box; margin:0; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; border:0; border-radius:13px; background:linear-gradient(112deg,#234c58 0%,#2b5965 58%,#3a6c78 100%); box-shadow:0 8px 20px rgba(24,61,72,.10); }
+    #main-judic .judic-welcome .welcome-eyebrow { color:#b9d8df; font-size:.62rem; letter-spacing:.13em; margin-bottom:7px; }
+    #main-judic .judic-welcome .welcome-title { color:#fff; font-size:clamp(1.1rem,1.6vw,1.38rem); letter-spacing:-.025em; line-height:1.3; margin:0; overflow-wrap:anywhere; }
+    #main-judic .judic-notifications-panel,#main-judic .judic-tasks-panel { min-width:0; border:1px solid #e5ecee; border-radius:13px; background:#fff; box-shadow:0 4px 16px rgba(25,55,63,.04); }
+    #main-judic .judic-notifications-panel { min-height:170px; }
+    #main-judic .judic-tasks-panel { width:100%; }
+    #main-judic .panel-head { min-height:52px; padding:14px 20px; border-bottom:1px solid #edf1f2; background:#fbfcfc; }
+    #main-judic .panel-head-title { display:inline-flex; align-items:center; gap:10px; color:#203e47; font-size:.88rem; }
+    #main-judic .panel-head-title::before { content:""; width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#397889; box-shadow:0 0 0 4px rgba(57,120,137,.10); }
+    #main-judic .judic-scroll-list { box-sizing:border-box; height:250px; max-height:250px; min-height:150px; padding:9px 13px 13px; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#c5d5d9 transparent; }
+    #main-judic .judic-notifications-panel .judic-scroll-list { height:112px; max-height:112px; min-height:85px; }
+    #main-judic .judic-scroll-list .task-item,#main-judic .judic-scroll-list .notif-item { min-width:0; box-sizing:border-box; align-items:flex-start; gap:12px; margin:5px 2px; padding:12px 14px; border:1px solid #edf1f2; border-left:3px solid #79a5a1; border-radius:9px; background:#fbfcfc; color:#29434b; line-height:1.5; white-space:normal; overflow-wrap:anywhere; }
+    #main-judic .judic-scroll-list .notif-item { border-left-color:#86a5bd; }
+    #main-judic .judic-scroll-list .task-item:hover,#main-judic .judic-scroll-list .notif-item:hover { background:#f3f7f8; border-color:#dce7e9; }
+    #main-judic .judic-scroll-list .notif-text { min-width:0; color:#38535b; font-size:.79rem; line-height:1.55; overflow-wrap:anywhere; }
+    #main-judic .judic-scroll-list .task-dot { margin-top:1px; width:27px; height:27px; border-radius:8px; }
+    #main-judic .judic-scroll-list .notif-color { margin:7px 2px 0 1px; width:9px; height:9px; }
+    #main-judic .panel-loading { min-height:80px; display:flex; align-items:center; justify-content:center; color:#71878d; text-align:center; overflow-wrap:anywhere; }
+    #main-judic .stat-banner.judic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:0; }
+    #main-judic .scard { position:relative; overflow:hidden; min-height:96px; display:flex; flex-direction:column; justify-content:center; padding:17px 21px; border-radius:13px; box-shadow:0 5px 16px rgba(22,53,62,.09); }
+    #main-judic .scard-label { font-size:.66rem; letter-spacing:.07em; margin-bottom:8px; }
+    #main-judic .scard-value { font-size:1.75rem; }
+    #main-judic .tb-icon-btn.is-loading i { animation:lexim-spin .8s linear infinite; }
+    #main-judic .tb-icon-btn { width:38px; height:38px; border:1px solid #e4ebed; border-radius:10px; background:#f7fafb; color:#496b75; }
+    #main-judic .tb-icon-btn:hover { border-color:#c9dce0; background:#eaf2f4; color:#234c58; }
+    #main-judic .user-pill { min-height:40px; padding-right:12px; border-color:#e2eaec; border-radius:11px; background:#f8fafb; }
+    #main-judic .user-pill:hover { background:#eef4f5; }
+    #main-judic .u-avatar { width:31px; height:31px; border-radius:9px; }
+    #main-judic .admin-scroll-list::-webkit-scrollbar,#main-judic .judic-scroll-list::-webkit-scrollbar { width:6px; }
+    #main-judic .judic-scroll-list::-webkit-scrollbar-thumb { background:#c7d7db; border:1px solid #fff; border-radius:20px; }
+    @media(max-width:1000px) {
+      #main-judic .content { padding:22px 20px 32px; }
+      #main-judic .judic-overview { grid-template-columns:1fr 1fr; }
+      #main-judic .judic-notifications-panel .judic-scroll-list { height:125px; max-height:125px; }
+    }
+    @media(max-width:640px) {
+      #main-judic .topbar { padding:0 14px; gap:7px; }
+      #main-judic .content { padding:16px 13px 26px; gap:13px; }
+      #main-judic .judic-overview { grid-template-columns:1fr; }
+      #main-judic .judic-welcome { min-height:88px; padding:16px 19px; }
+      #main-judic .stat-banner.judic-grid { grid-template-columns:1fr; gap:11px; }
+      #main-judic .judic-scroll-list { height:300px; max-height:300px; }
+      #main-judic .judic-notifications-panel .judic-scroll-list { height:150px; max-height:150px; }
+    }
   </style>
 </head>
 <body>
@@ -434,18 +485,30 @@
     <header class="topbar">
       <div class="topbar-title">Inicio</div>
       <button class="tb-icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
-      <button class="tb-icon-btn"><i class="fas fa-sync-alt"></i></button>
+      <button class="tb-icon-btn" id="refresh-judic" type="button" title="Actualizar panel" aria-label="Actualizar panel"><i class="fas fa-sync-alt"></i></button>
       <button class="tb-icon-btn" id="helpWhatsBtnJudic" title="Ayuda (WhatsApp)"><i class="fas fa-circle-question"></i></button>
-      <div class="user-pill">
-        <div class="u-avatar judic" id="avatar-judic">JU</div>
-        <span class="u-name" id="nombre-judic">Judicante</span>
+      <div class="user-menu" id="user-menu-judic">
+        <button class="user-pill" id="user-menu-toggle-judic" type="button" aria-expanded="false" aria-haspopup="true">
+          <div class="u-avatar judic" id="avatar-judic">JU</div>
+          <span class="u-name" id="nombre-judic">Judicante</span>
+          <i class="fas fa-chevron-down user-menu-chevron"></i>
+        </button>
+        <div class="user-menu-dropdown" id="user-menu-dropdown-judic" hidden>
+          <button class="logout-btn user-menu-logout" type="button"><i class="fas fa-sign-out-alt"></i><span>Cerrar sesión</span></button>
+        </div>
       </div>
     </header>
     <div class="content">
 
-      <div class="welcome-strip">
-        <p class="welcome-eyebrow">Portal Privado</p>
-        <h1 class="welcome-title" id="welcome-title-judic">Bienvenido a tu panel</h1>
+      <div class="judic-overview">
+        <div class="welcome-strip judic-welcome">
+          <p class="welcome-eyebrow">Portal Privado</p>
+          <h1 class="welcome-title" id="welcome-title-judic">Bienvenido a tu panel</h1>
+        </div>
+        <section class="panel judic-notifications-panel">
+          <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
+          <div class="notif-list judic-scroll-list" id="notif-list-judic"><p class="panel-loading">Cargando notificaciones...</p></div>
+        </section>
       </div>
 
       <div class="stat-banner judic-grid">
@@ -457,106 +520,12 @@
           <div class="scard-label">Documentos Asignados</div>
           <div class="scard-value" id="stat-docs-asignados">—</div>
         </div>
-        <div class="scard green next-cita">
-          <div class="scard-label">Próxima Cita</div>
-          <div class="cita-time" id="stat-proxima-cita-time">—</div>
-          <div class="cita-name" id="stat-proxima-cita-name"></div>
-        </div>
       </div>
 
-      <div class="panel mb-14">
-        <div class="panel-head">
-          <span class="panel-head-title">Mi Agenda</span>
-          <div class="cal-head-actions">
-            <button class="cal-nav-btn"><i class="fas fa-chevron-left"></i></button>
-            <button class="cal-nav-btn"><i class="fas fa-chevron-right"></i></button>
-          </div>
-        </div>
-        <div class="cal-wrap">
-          <div class="cal-grid" id="cal-grid-judic">
-            <div class="cal-day-head">Lun 22</div>
-            <div class="cal-day-head">Mar 23</div>
-            <div class="cal-day-head">Mier 24</div>
-            <div class="cal-day-head">Jue 25</div>
-            <div class="cal-day-head">Vie 26</div>
-            <div class="cal-day-head">Sáb 27</div>
-            <div class="cal-day"></div>
-            <div class="cal-day has-event">
-              <div class="cal-event teal">Cita con Abogado<br>11:00 AM</div>
-            </div>
-            <div class="cal-day"></div>
-            <div class="cal-day has-event">
-              <div class="cal-event red">Audiencia Judicial<br>9:00 AM</div>
-            </div>
-            <div class="cal-day"></div>
-            <div class="cal-day"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel-grid two-col mb-14">
-        <div class="panel">
-          <div class="panel-head"><span class="panel-head-title">Mis Tareas Recientes</span></div>
-          <div class="task-list" id="task-list-judic">
-            <div class="task-item">
-              <div class="task-dot pending"><i class="fas fa-hourglass-half"></i></div>
-              Redacción de Informe
-            </div>
-            <div class="task-item">
-              <div class="task-dot done"><i class="fas fa-check"></i></div>
-              Revisión de Expediente
-            </div>
-            <div class="task-item">
-              <div class="task-dot urgent"><i class="fas fa-times"></i></div>
-              Preparar Alegato
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
-          <div class="notif-list" id="notif-list-judic">
-            <div class="notif-item">
-              <div class="notif-color amber"></div>
-              <div class="notif-text">Documento "Contrato Aprobado"</div>
-              <i class="fas fa-chevron-right notif-arr"></i>
-            </div>
-            <div class="notif-item">
-              <div class="notif-color red"></div>
-              <div class="notif-text">Tarea "Revisión de Expediente" completada</div>
-              <i class="fas fa-chevron-right notif-arr"></i>
-            </div>
-            <div class="notif-item">
-              <div class="notif-color green"></div>
-              <div class="notif-text">Plazo para entrega hoy</div>
-              <i class="fas fa-chevron-right notif-arr"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head"><span class="panel-head-title">Accesos Rápidos</span></div>
-        <div class="qcard-grid">
-          <button class="qcard" data-quick="subir-documento" type="button">
-            <div class="qcard-icon teal"><i class="fas fa-file-upload"></i></div>
-            <div class="qcard-text">
-              <div class="qcard-title">Subir Documento</div>
-              <div class="qcard-desc">Cargar archivo a tu carpeta</div>
-            </div>
-            <i class="fas fa-chevron-right qcard-arr"></i>
-          </button>
-          <a class="qcard" href="conciliaciones.html">
-            <div class="qcard-icon green"><i class="fas fa-handshake"></i></div>
-            <div class="qcard-text">
-              <div class="qcard-title">Conciliaciones</div>
-              <div class="qcard-desc">Ver mis procesos</div>
-            </div>
-            <i class="fas fa-chevron-right qcard-arr"></i>
-          </a>
-        </div>
-      </div>
-
+      <section class="panel judic-tasks-panel">
+        <div class="panel-head"><span class="panel-head-title">Mis tareas recientes</span></div>
+        <div class="task-list judic-scroll-list" id="task-list-judic"><p class="panel-loading">Cargando tareas...</p></div>
+      </section>
     </div>
   </div>
 
