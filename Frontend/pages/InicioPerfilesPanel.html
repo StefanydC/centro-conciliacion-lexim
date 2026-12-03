@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="../assets/styles/animations.css"/>
   <style>
     .panel-loading{padding:8px 0;color:#5a7a84;font-size:.85rem;margin:0}.tb-icon-btn.is-loading i{animation:lexim-spin .8s linear infinite}@keyframes lexim-spin{to{transform:rotate(360deg)}}
+    .user-menu{position:relative}.user-menu .user-pill{font:inherit;cursor:pointer}.user-menu-chevron{font-size:.65rem;color:#71858b;margin-left:3px}
+    .user-menu-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:180px;padding:6px;background:#fff;border:1px solid rgba(35,76,88,.14);border-radius:10px;box-shadow:0 8px 24px rgba(18,42,48,.16);z-index:30}
+    .user-menu-dropdown[hidden]{display:none}.user-menu-logout{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:7px;background:transparent;color:#a33b3b;font:600 .82rem Montserrat,sans-serif;text-align:left;cursor:pointer}
+    .user-menu-logout:hover{background:rgba(163,59,59,.08)}
     .qcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 8px}
     .qcard{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1.5px solid rgba(35,76,88,.12);border-radius:14px;background:#fff;cursor:pointer;transition:all .18s;text-align:left;width:100%}
     .qcard:hover{border-color:#234c58;background:rgba(35,76,88,.04);transform:translateY(-1px);box-shadow:0 4px 14px rgba(35,76,88,.1)}
@@ -110,9 +114,15 @@
       <div class="topbar-title">Inicio</div>
       <button class="tb-icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
       <button class="tb-icon-btn" id="refresh-admin" type="button" title="Actualizar panel" aria-label="Actualizar panel"><i class="fas fa-sync-alt"></i></button>
-      <div class="user-pill">
-        <div class="u-avatar" id="avatar-admin">AD</div>
-        <span class="u-name" id="nombre-admin">Administrador</span>
+      <div class="user-menu" id="user-menu-admin">
+        <button class="user-pill" id="user-menu-toggle-admin" type="button" aria-expanded="false" aria-haspopup="true">
+          <div class="u-avatar" id="avatar-admin">AD</div>
+          <span class="u-name" id="nombre-admin">Administrador</span>
+          <i class="fas fa-chevron-down user-menu-chevron"></i>
+        </button>
+        <div class="user-menu-dropdown" id="user-menu-dropdown-admin" hidden>
+          <button class="logout-btn user-menu-logout" type="button"><i class="fas fa-sign-out-alt"></i><span>Cerrar sesión</span></button>
+        </div>
       </div>
     </header>
     <div class="content">
