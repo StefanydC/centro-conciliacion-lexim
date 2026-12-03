@@ -320,23 +320,24 @@
     }
 
 
-    /* Panel de judicante: misma identidad visual y jerarquía que administrador */
+    /* Panel de judicante: bienvenida compacta, avisos y métricas equilibradas */
     #main-judic { background:#f1f5f6; }
     #main-judic .topbar { height:66px; padding:0 30px; border-bottom-color:rgba(35,76,88,.09); box-shadow:0 3px 14px rgba(20,48,56,.045); }
     #main-judic .topbar-title { font-size:.94rem; letter-spacing:.01em; }
     #main-judic .content { padding:26px 30px 42px; background:radial-gradient(ellipse at 88% 2%,rgba(74,130,142,.075),transparent 32%),linear-gradient(180deg,#f3f7f8 0%,#edf2f3 100%); display:flex; flex-direction:column; gap:18px; }
-    #main-judic .judic-overview { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:18px; align-items:stretch; }
-    #main-judic .judic-welcome { min-height:0; height:100%; box-sizing:border-box; margin:0; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; border:0; border-radius:13px; background:linear-gradient(112deg,#234c58 0%,#2b5965 58%,#3a6c78 100%); box-shadow:0 8px 20px rgba(24,61,72,.10); }
-    #main-judic .judic-welcome .welcome-eyebrow { color:#b9d8df; font-size:.62rem; letter-spacing:.13em; margin-bottom:7px; }
-    #main-judic .judic-welcome .welcome-title { color:#fff; font-size:clamp(1.1rem,1.6vw,1.38rem); letter-spacing:-.025em; line-height:1.3; margin:0; overflow-wrap:anywhere; }
+    #main-judic .judic-overview { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:18px; align-items:stretch; }
+    #main-judic .judic-side-column { min-width:0; display:grid; grid-template-rows:auto minmax(0,1fr); gap:14px; }
+    #main-judic .judic-welcome { min-height:0; height:auto; box-sizing:border-box; margin:0; padding:15px 20px; display:flex; flex-direction:column; justify-content:center; border:0; border-radius:12px; background:linear-gradient(112deg,#234c58 0%,#2b5965 58%,#3a6c78 100%); box-shadow:0 6px 16px rgba(24,61,72,.09); }
+    #main-judic .judic-welcome .welcome-eyebrow { color:#b9d8df; font-size:.58rem; letter-spacing:.13em; margin-bottom:5px; }
+    #main-judic .judic-welcome .welcome-title { color:#fff; font-size:clamp(1rem,1.35vw,1.2rem); letter-spacing:-.025em; line-height:1.25; margin:0; overflow-wrap:anywhere; }
     #main-judic .judic-notifications-panel,#main-judic .judic-tasks-panel { min-width:0; border:1px solid #e5ecee; border-radius:13px; background:#fff; box-shadow:0 4px 16px rgba(25,55,63,.04); }
-    #main-judic .judic-notifications-panel { min-height:170px; }
+    #main-judic .judic-notifications-panel { min-height:155px; }
     #main-judic .judic-tasks-panel { width:100%; }
     #main-judic .panel-head { min-height:52px; padding:14px 20px; border-bottom:1px solid #edf1f2; background:#fbfcfc; }
     #main-judic .panel-head-title { display:inline-flex; align-items:center; gap:10px; color:#203e47; font-size:.88rem; }
     #main-judic .panel-head-title::before { content:""; width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#397889; box-shadow:0 0 0 4px rgba(57,120,137,.10); }
     #main-judic .judic-scroll-list { box-sizing:border-box; height:250px; max-height:250px; min-height:150px; padding:9px 13px 13px; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#c5d5d9 transparent; }
-    #main-judic .judic-notifications-panel .judic-scroll-list { height:112px; max-height:112px; min-height:85px; }
+    #main-judic .judic-notifications-panel .judic-scroll-list { height:125px; max-height:125px; min-height:100px; }
     #main-judic .judic-scroll-list .task-item,#main-judic .judic-scroll-list .notif-item { min-width:0; box-sizing:border-box; align-items:flex-start; gap:12px; margin:5px 2px; padding:12px 14px; border:1px solid #edf1f2; border-left:3px solid #79a5a1; border-radius:9px; background:#fbfcfc; color:#29434b; line-height:1.5; white-space:normal; overflow-wrap:anywhere; }
     #main-judic .judic-scroll-list .notif-item { border-left-color:#86a5bd; }
     #main-judic .judic-scroll-list .task-item:hover,#main-judic .judic-scroll-list .notif-item:hover { background:#f3f7f8; border-color:#dce7e9; }
@@ -344,31 +345,35 @@
     #main-judic .judic-scroll-list .task-dot { margin-top:1px; width:27px; height:27px; border-radius:8px; }
     #main-judic .judic-scroll-list .notif-color { margin:7px 2px 0 1px; width:9px; height:9px; }
     #main-judic .panel-loading { min-height:80px; display:flex; align-items:center; justify-content:center; color:#71878d; text-align:center; overflow-wrap:anywhere; }
-    #main-judic .stat-banner.judic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:0; }
-    #main-judic .scard { position:relative; overflow:hidden; min-height:96px; display:flex; flex-direction:column; justify-content:center; padding:17px 21px; border-radius:13px; box-shadow:0 5px 16px rgba(22,53,62,.09); }
-    #main-judic .scard-label { font-size:.66rem; letter-spacing:.07em; margin-bottom:8px; }
-    #main-judic .scard-value { font-size:1.75rem; }
+    #main-judic .stat-banner.judic-grid { height:100%; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:14px; margin:0; }
+    #main-judic .stat-banner.judic-grid .scard { position:relative; overflow:hidden; min-width:0; min-height:155px; display:flex; flex-direction:column; justify-content:center; padding:20px 19px; border-radius:13px; box-shadow:0 5px 16px rgba(22,53,62,.09); }
+    #main-judic .scard-label { font-size:.67rem; line-height:1.4; letter-spacing:.055em; margin-bottom:9px; overflow-wrap:anywhere; }
+    #main-judic .scard-value { font-size:1.8rem; }
     #main-judic .tb-icon-btn.is-loading i { animation:lexim-spin .8s linear infinite; }
     #main-judic .tb-icon-btn { width:38px; height:38px; border:1px solid #e4ebed; border-radius:10px; background:#f7fafb; color:#496b75; }
     #main-judic .tb-icon-btn:hover { border-color:#c9dce0; background:#eaf2f4; color:#234c58; }
     #main-judic .user-pill { min-height:40px; padding-right:12px; border-color:#e2eaec; border-radius:11px; background:#f8fafb; }
     #main-judic .user-pill:hover { background:#eef4f5; }
     #main-judic .u-avatar { width:31px; height:31px; border-radius:9px; }
-    #main-judic .admin-scroll-list::-webkit-scrollbar,#main-judic .judic-scroll-list::-webkit-scrollbar { width:6px; }
+    #main-judic .judic-scroll-list::-webkit-scrollbar { width:6px; }
     #main-judic .judic-scroll-list::-webkit-scrollbar-thumb { background:#c7d7db; border:1px solid #fff; border-radius:20px; }
     @media(max-width:1000px) {
       #main-judic .content { padding:22px 20px 32px; }
-      #main-judic .judic-overview { grid-template-columns:1fr 1fr; }
-      #main-judic .judic-notifications-panel .judic-scroll-list { height:125px; max-height:125px; }
+      #main-judic .judic-overview { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+      #main-judic .stat-banner.judic-grid .scard { min-height:155px; }
     }
     @media(max-width:640px) {
       #main-judic .topbar { padding:0 14px; gap:7px; }
       #main-judic .content { padding:16px 13px 26px; gap:13px; }
       #main-judic .judic-overview { grid-template-columns:1fr; }
-      #main-judic .judic-welcome { min-height:88px; padding:16px 19px; }
-      #main-judic .stat-banner.judic-grid { grid-template-columns:1fr; gap:11px; }
+      #main-judic .judic-side-column { grid-template-rows:auto auto; }
+      #main-judic .judic-welcome { min-height:70px; padding:13px 17px; }
+      #main-judic .stat-banner.judic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      #main-judic .stat-banner.judic-grid .scard { min-height:105px; padding:14px 13px; }
+      #main-judic .scard-label { font-size:.61rem; }
+      #main-judic .scard-value { font-size:1.5rem; }
       #main-judic .judic-scroll-list { height:300px; max-height:300px; }
-      #main-judic .judic-notifications-panel .judic-scroll-list { height:150px; max-height:150px; }
+      #main-judic .judic-notifications-panel .judic-scroll-list { height:135px; max-height:135px; }
     }
   </style>
 </head>
@@ -501,24 +506,25 @@
     <div class="content">
 
       <div class="judic-overview">
-        <div class="welcome-strip judic-welcome">
-          <p class="welcome-eyebrow">Portal Privado</p>
-          <h1 class="welcome-title" id="welcome-title-judic">Bienvenido a tu panel</h1>
+        <div class="judic-side-column">
+          <div class="welcome-strip judic-welcome">
+            <p class="welcome-eyebrow">Portal Privado</p>
+            <h1 class="welcome-title" id="welcome-title-judic">Bienvenido a tu panel</h1>
+          </div>
+          <section class="panel judic-notifications-panel">
+            <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
+            <div class="notif-list judic-scroll-list" id="notif-list-judic"><p class="panel-loading">Cargando notificaciones...</p></div>
+          </section>
         </div>
-        <section class="panel judic-notifications-panel">
-          <div class="panel-head"><span class="panel-head-title">Notificaciones</span></div>
-          <div class="notif-list judic-scroll-list" id="notif-list-judic"><p class="panel-loading">Cargando notificaciones...</p></div>
-        </section>
-      </div>
-
-      <div class="stat-banner judic-grid">
-        <div class="scard teal">
-          <div class="scard-label">Tareas Pendientes</div>
-          <div class="scard-value" id="stat-tareas-pendientes">—</div>
-        </div>
-        <div class="scard blue">
-          <div class="scard-label">Documentos Asignados</div>
-          <div class="scard-value" id="stat-docs-asignados">—</div>
+        <div class="stat-banner judic-grid">
+          <div class="scard teal">
+            <div class="scard-label">Tareas Pendientes</div>
+            <div class="scard-value" id="stat-tareas-pendientes">—</div>
+          </div>
+          <div class="scard blue">
+            <div class="scard-label">Documentos Asignados</div>
+            <div class="scard-value" id="stat-docs-asignados">—</div>
+          </div>
         </div>
       </div>
 
